@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive snapshot of trending AI models, GitHub AI repositories and recent arXiv AI research.">
+<title>Live Technology &amp; AI Trends — Global Overview</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#182230; --muted:#64748b; --line:#e5eaf0; --paper:#f5f7fa;
+  --panel:#ffffff; --accent:#355c7d; --soft:#edf3f8;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+.page { width:min(1180px,100%); margin:0 auto; padding:28px 22px 34px; }
+header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:22px; }
+h1 { font-size:clamp(26px,4vw,40px); line-height:1.08; letter-spacing:-.035em; margin:0 0 8px; font-weight:750; }
+.sub { color:var(--muted); font-size:14px; margin:0; }
+.stamp { white-space:nowrap; border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 12px; font-size:12px; color:#475569; }
+.kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+.kpi { background:var(--panel); border:1px solid var(--line); border-radius:15px; padding:15px 17px; min-width:0; }
+.kpi .label { color:var(--muted); font-size:12px; font-weight:600; }
+.kpi .value { font-size:clamp(25px,3vw,32px); font-weight:750; letter-spacing:-.03em; margin-top:5px; font-variant-numeric:tabular-nums; }
+.kpi .hint { color:var(--muted); font-size:11px; margin-top:3px; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:17px 17px 13px; min-width:0; box-shadow:0 2px 10px rgba(15,23,42,.025); }
+.panel h2 { font-size:16px; line-height:1.25; margin:0 0 4px; letter-spacing:-.01em; }
+.takeaway { color:#475569; font-size:12px; line-height:1.45; margin:0 0 7px; min-height:34px; }
+.chart { width:100%; height:330px; }
+.note { margin-top:16px; border:1px solid var(--line); background:#fff; border-radius:14px; padding:14px 16px; }
+.note h2 { font-size:13px; margin:0 0 6px; }
+.note p { color:#536274; font-size:11.5px; line-height:1.55; margin:0; }
+footer { color:#8491a1; font-size:10.5px; margin-top:12px; }
+@media (max-width:760px) {
+  .page { padding:21px 13px 26px; }
+  header { display:block; }
+  .stamp { display:inline-block; margin-top:12px; }
+  .kpis { gap:8px; }
+  .kpi { padding:12px 11px; border-radius:12px; }
+  .kpi .label { font-size:10.5px; }
+  .kpi .hint { font-size:10px; }
+  .grid { grid-template-columns:1fr; gap:11px; }
+  .panel { padding:15px 12px 10px; }
+  .chart { height:300px; }
+  .takeaway { min-height:0; }
+}
+@media (max-width:380px) {
+  .kpis { grid-template-columns:1fr; }
+  .kpi { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .kpi .value { margin:0; }
+  .kpi .hint { display:none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <div>
+      <h1>Live Technology &amp; AI Trends</h1>
+      <p class="sub">Global overview across AI models, open-source development and research.</p>
+    </div>
+    <div class="stamp">Snapshot · 10 December 2026</div>
+  </header>
+
+  <section class="kpis" aria-label="Snapshot totals">
+    <div class="kpi"><div class="label">Trending AI models</div><div class="value">100</div><div class="hint">Hugging Face sample</div></div>
+    <div class="kpi"><div class="label">AI repositories</div><div class="value">225</div><div class="hint">Rows retained in uploaded database</div></div>
+    <div class="kpi"><div class="label">Research papers</div><div class="value">200</div><div class="hint">Recent arXiv sample</div></div>
+  </section>
+
+  <section class="grid">
+    <article class="panel">
+      <h2>Trending AI models</h2>
+      <p class="takeaway">The leading model has a trending score more than twice the second-place entry in this 100-model sample.</p>
+      <div id="hfChart" class="chart" role="img" aria-label="Top ten Hugging Face models by trending score"></div>
+    </article>
+    <article class="panel">
+      <h2>GitHub repositories by language</h2>
+      <p class="takeaway">Python is the most common declared language, appearing in 96 repository records.</p>
+      <div id="langChart" class="chart" role="img" aria-label="GitHub repositories grouped by programming language"></div>
+    </article>
+    <article class="panel">
+      <h2>Most-starred AI repositories</h2>
+      <p class="takeaway">The top repository has 269,610 stars, while the top ten span several languages and project types.</p>
+      <div id="repoChart" class="chart" role="img" aria-label="Top ten GitHub AI repositories by stars"></div>
+    </article>
+    <article class="panel">
+      <h2>AI research by subject category</h2>
+      <p class="takeaway">cs.AI and cs.LG are the two most frequent categories; papers can belong to more than one category.</p>
+      <div id="catChart" class="chart" role="img" aria-label="arXiv paper counts by subject category"></div>
+    </article>
+  </section>
+
+  <section class="note">
+    <h2>Coverage &amp; interpretation</h2>
+    <p>
+      One snapshot only (10 December 2026); no historical growth or daily trend is shown. Samples: 100 Hugging Face trending models, 225 repository rows stored, and 200 recent arXiv papers from cs.AI, cs.LG and cs.CL searches. The latest successful GitHub fetch returned 199 unique repositories; the database also retains 26 additional same-day records from an earlier fetch. Of the stored rows, 23 have no language value. 11 Hugging Face models have no pipeline/task label. arXiv subject counts are non-exclusive because a paper may have multiple categories; “Other” combines categories outside the eight most frequent. These samples are not the full Hugging Face, GitHub or arXiv populations.
+    </p>
+  </section>
+  <footer>Source data: uploaded SQLite snapshot · Hover or tap chart marks for details. Plotly chart library loads from the internet.</footer>
+</main>
+<script>
+const D = {"snapshot": "10 December 2026", "metrics": {"models": 100, "repositories": 225, "papers": 200}, "hf": {"labels": ["Qwen/Qwen4-35B-A3B", "unsloth/Qwen4-35B-A3B-GGUF", "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF", "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF", "Amazon-FMR/Ergo", "CohereLabs/cohere-transcribe-2.0", "baidu/Unlimited-SVG", "thinkingmachines/Inkling-2-Mini", "openbmb/MiniCPM5-15B-A2.5B", "black-forest-labs/flung-8b"], "scores": [6150.0, 2424.0, 932.4, 889.0, 883.0, 469.0, 468.5, 364.0, 279.0, 278.0], "downloads": [185717, 19657794, 5282855, 1597387, 35188, 10709, 33180, 399778, 28078, 3656], "likes": [7386, 2910, 1986, 1208, 2832, 605, 2929, 4121, 1126, 445]}, "languages": {"labels": ["Python", "TypeScript", "JavaScript", "Rust", "HTML", "Go", "Other languages", "Not specified"], "values": [96, 33, 19, 12, 8, 5, 29, 23]}, "repos": {"labels": ["NousResearch/hermes-agent", "firecrawl/firecrawl", "ollama/ollama", "Significant-Gravitas/AutoGPT", "thedotmack/claude-mem", "paperclipai/paperclip", "vllm-project/vllm", "OpenHands/OpenHands", "unslothai/unsloth", "BerriAI/litellm"], "stars": [269610, 218641, 189736, 188384, 122334, 120682, 98560, 95230, 82790, 64841], "urls": ["https://github.com/NousResearch/hermes-agent", "https://github.com/firecrawl/firecrawl", "https://github.com/ollama/ollama", "https://github.com/Significant-Gravitas/AutoGPT", "https://github.com/thedotmack/claude-mem", "https://github.com/paperclipai/paperclip", "https://github.com/vllm-project/vllm", "https://github.com/OpenHands/OpenHands", "https://github.com/unslothai/unsloth", "https://github.com/BerriAI/litellm"], "languages": ["Python", "TypeScript", "Go", "Python", "TypeScript", "TypeScript", "Python", "TypeScript", "Python", "Python"]}, "categories": {"labels": ["cs.AI", "cs.LG", "cs.CL", "cs.CV", "cs.RO", "stat.ML", "cs.CR", "cs.HC", "Other categories"], "values": [109, 97, 53, 22, 17, 7, 6, 5, 79]}, "notes": {"hf_missing_task": 11, "gh_missing_language": 23, "repo_db_count": 225, "latest_github_run": 199, "repo_carryover": 26, "paper_count": 200, "category_total_assignments": 395}};
+const common = {
+  responsive:true, displayModeBar:false, scrollZoom:false
+};
+const base = {
+  paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)",
+  font:{family:'Inter, system-ui, sans-serif',color:'#334155',size:11},
+  margin:{l:120,r:18,t:8,b:38},
+  xaxis:{showgrid:true,gridcolor:'#edf1f5',zeroline:false,tickfont:{size:10}},
+  yaxis:{automargin:true,tickfont:{size:10}},
+  hoverlabel:{bgcolor:'#172536',font:{color:'#fff',size:11}}
+};
+function barLayout(extra={}) { return Object.assign({},base,extra); }
+
+Plotly.newPlot("hfChart",[{type:"bar",orientation:"h",x:D.hf.scores,y:D.hf.labels,
+  customdata:D.hf.labels.map((_,i)=>[D.hf.downloads[i],D.hf.likes[i]]),
+  marker:{opacity:.88},hovertemplate:"<b>%{y}</b><br>Trending score: %{x:,.1f}<br>Downloads (30d): %{customdata[0]:,}<br>Likes: %{customdata[1]:,}<extra></extra>"
+}],barLayout({margin:{l:190,r:16,t:8,b:35},xaxis:{title:"Trending score",showgrid:true,gridcolor:'#edf1f5',zeroline:false},yaxis:{autorange:"reversed",automargin:true,tickfont:{size:9}}}),common);
+
+Plotly.newPlot("langChart",[{type:"bar",orientation:"h",x:D.languages.values,y:D.languages.labels,
+  marker:{opacity:.88},hovertemplate:"<b>%{y}</b><br>Repositories: %{x}<extra></extra>"
+}],barLayout({margin:{l:118,r:16,t:8,b:35},xaxis:{title:"Repository count",showgrid:true,gridcolor:'#edf1f5',zeroline:false},yaxis:{autorange:"reversed",automargin:true}}),common);
+
+Plotly.newPlot("repoChart",[{type:"bar",orientation:"h",x:D.repos.stars,y:D.repos.labels,
+  customdata:D.repos.languages,
+  marker:{opacity:.88},hovertemplate:"<b>%{y}</b><br>Stars: %{x:,}<br>Language: %{customdata}<extra></extra>"
+}],barLayout({margin:{l:185,r:16,t:8,b:35},xaxis:{title:"GitHub stars",tickformat:",",showgrid:true,gridcolor:'#edf1f5',zeroline:false},yaxis:{autorange:"reversed",automargin:true,tickfont:{size:9}}}),common);
+
+Plotly.newPlot("catChart",[{type:"bar",orientation:"h",x:D.categories.values,y:D.categories.labels,
+  marker:{opacity:.88},hovertemplate:"<b>%{y}</b><br>Paper-category assignments: %{x}<extra></extra>"
+}],barLayout({margin:{l:125,r:16,t:8,b:35},xaxis:{title:"Category assignments",showgrid:true,gridcolor:'#edf1f5',zeroline:false},yaxis:{autorange:"reversed",automargin:true}}),common);
+
+window.addEventListener("resize",()=>["hfChart","langChart","repoChart","catChart"].forEach(id=>Plotly.Plots.resize(document.getElementById(id))));
+</script>
+</body>
+</html>
